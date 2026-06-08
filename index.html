@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Venda de Ágio - Ludovic Apartments</title>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=XlU0WvqvJ8EOjuGcCfn9ouYulRpVpzD3d21VQffHtaoiSJmQBP8KPCEdfo9oIO12kiUY6LFFPibcJIemk97RQ6PBsRefjZPA_DcobnJddDxxgt5ycd3kNaWtIJsxuo7nPEoveMOIamKakwfbMPc2xAlqZBT0Pf-jw7iXL8Q5jPX90gCBMHJQxD8o8Ryd6K9LU3OJjdjXaf-9RIuAgBjQddnntyEuZLyJWykYC296b_p5yP37MrM4K4CswrAEl3t8cGYu1HknxStcTyTvEDtFJAUEsBxNiCq6GMsks70Hm2OlIQOpubANgpUnN4oXWtCqLZbZ4m-7eizE9Ew8_45ONg" charset="UTF-8"></script><style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#dbe3ef;
+      --blue:#1d4ed8;
+      --blue2:#eff6ff;
+      --green:#15803d;
+      --green2:#ecfdf5;
+      --red:#b91c1c;
+      --red2:#fef2f2;
+      --amber:#b45309;
+      --amber2:#fffbeb;
+      --slate:#334155;
+      --shadow:0 16px 35px rgba(15,23,42,.09);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#eef4ff 0%, var(--bg) 280px);font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:var(--ink)}
+    .wrap{max-width:1320px;margin:0 auto;padding:24px}
+    header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+    .title h1{margin:0;font-size:14pt;letter-spacing:-.02em}
+    .title p{margin:8px 0 0;color:var(--muted);max-width:920px;line-height:1.45;font-size:8pt}
+    .badge{background:#0f172a;color:#fff;border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap;font-size:8pt;box-shadow:var(--shadow)}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 20px}
+    button{border:0;border-radius:12px;padding:9px 12px;font-weight:750;cursor:pointer;background:#e2e8f0;color:#0f172a;transition:.15s ease;box-shadow:0 2px 0 rgba(15,23,42,.08);font-family:Arial,Helvetica,sans-serif;font-size:8pt}
+    button:hover{transform:translateY(-1px);filter:brightness(.98)}
+    button.primary{background:var(--blue);color:#fff}
+    button.green{background:var(--green);color:#fff}
+    button.red{background:var(--red);color:#fff}
+    button.ghost{background:#fff;border:1px solid var(--line);box-shadow:none}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .cardHead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#fff,#f8fbff)}
+    .cardHead h2{margin:0;font-size:10pt}
+    .pill{font-size:8pt;font-weight:800;border-radius:999px;padding:7px 10px;background:var(--blue2);color:var(--blue);white-space:nowrap}
+    .section{padding:18px 20px}
+    .section h3{margin:0 0 12px;font-size:8pt;color:#334155;text-transform:uppercase;letter-spacing:.06em}
+    .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{font-size:8pt;font-weight:750;color:#475569;display:block;margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:8px 9px;font-size:8pt;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    input[type="checkbox"]{width:auto;transform:scale(1.15);margin-right:8px}
+    .checkLine{display:flex;align-items:center;margin:6px 0 0;color:#475569;font-size:8pt;font-weight:700}
+    .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .metric{border:1px solid var(--line);border-radius:14px;padding:12px;background:#f8fafc;min-height:78px}
+    .metric span{display:block;color:var(--muted);font-size:8pt;font-weight:750;margin-bottom:6px}
+    .metric strong{font-size:9pt;letter-spacing:-.01em}
+    .metric.good{background:var(--green2);border-color:#bbf7d0}.metric.good strong{color:var(--green)}
+    .metric.bad{background:var(--red2);border-color:#fecaca}.metric.bad strong{color:var(--red)}
+    .metric.warn{background:var(--amber2);border-color:#fde68a}.metric.warn strong{color:var(--amber)}
+    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .summary .metric{background:#fff}
+    table{width:100%;border-collapse:collapse;font-size:8pt;background:#fff;border-radius:12px;overflow:hidden}
+    th,td{border-bottom:1px solid #e2e8f0;padding:9px 10px;text-align:right;vertical-align:middle}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#f1f5f9;color:#334155;font-size:8pt;text-transform:uppercase;letter-spacing:.04em}
+    tr:last-child td{border-bottom:0}
+    .tableWrap{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .miniNote{font-size:8pt;color:var(--muted);line-height:1.45;margin-top:10px}
+    .status{padding:12px 14px;border-radius:14px;font-weight:800;line-height:1.35;margin-top:12px}
+    .status.good{background:var(--green2);color:var(--green);border:1px solid #bbf7d0}
+    .status.bad{background:var(--red2);color:var(--red);border:1px solid #fecaca}
+    .status.warn{background:var(--amber2);color:var(--amber);border:1px solid #fde68a}
+    .single{margin-top:18px}
+    .twoCols{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .sources{font-size:8pt;color:#475569;background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:13px 14px;line-height:1.55}
+    .hidden{display:none!important}
+    .rowActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .formulaBox{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:16px;line-height:1.6;font-size:8pt;overflow:auto}
+    .formulaBox b{color:#fff}
+    .printOnly{display:none}
+    @media(max-width:980px){.grid,.twoCols{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr 1fr}header{display:block}.badge{display:inline-block;margin-top:12px}}
+    @media(max-width:620px){.wrap{padding:14px}.inputs,.results,.summary{grid-template-columns:1fr}.toolbar button{width:100%}.cardHead{display:block}.pill{display:inline-block;margin-top:8px}th,td{font-size:12px;padding:8px}}
+    @media print{body{background:#fff}.toolbar,.noPrint{display:none!important}.card,.summary .metric{box-shadow:none}.wrap{max-width:100%;padding:10px}.printOnly{display:block}.tableWrap{max-height:none;overflow:visible}.grid,.twoCols{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Simulador de Venda de Ágio — Ludovic Apartments</h1>
+        <p>Altere os valores de venda, comissão, taxa de cessão e custos extras para descobrir quanto ficaria líquido, qual o ponto de equilíbrio e qual preço mínimo aceitar em cada unidade.</p>
+      </div>
+      <div class="badge">Base: Junho/2026 + saldos 02/06/2026</div>
+    </header>
+
+    <div class="toolbar noPrint">
+      <button class="primary" onclick="applyMode('particular')">Venda particular — sem comissão</button>
+      <button class="green" onclick="applyMode('agio10')">Corretor/empresa — 10% sobre ágio</button>
+      <button onclick="applyMode('total5')">Imobiliária — 5% sobre total</button>
+      <button class="ghost" onclick="saveState()">Salvar simulação</button>
+      <button class="ghost" onclick="loadState(true)">Carregar salva</button>
+      <button class="ghost" onclick="resetDefaults()">Restaurar base original</button>
+      <button class="ghost" onclick="exportCsv()">Exportar CSV</button>
+      <button class="ghost" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+
+    <div class="summary" id="summaryCards"></div>
+
+    <div class="grid">
+      <div class="card unit" id="u1004" data-unit="1004">
+        <div class="cardHead">
+          <h2>Unidade 1004</h2>
+          <span class="pill">58,67 m² • 2 quartos • 1 suíte</span>
+        </div>
+        <div class="section">
+          <h3>Dados de entrada</h3>
+          <div class="inputs">
+            <div><label>Valor já desembolsado por você</label><input data-k="paid" type="text" inputmode="decimal"></div>
+            <div><label>Saldo devedor atualizado</label><input data-k="debt" type="text" inputmode="decimal"></div>
+            <div><label>Valor de mercado / referência</label><input data-k="market" type="text" inputmode="decimal"></div>
+            <div><label>Valor total de venda simulado</label><input data-k="sale" type="text" inputmode="decimal"></div>
+            <div><label>Tipo de comissão</label><select data-k="mode"><option value="none">Sem comissão</option><option value="agio">% sobre o ágio</option><option value="total">% sobre valor total</option><option value="fixed">Valor fixo</option></select></div>
+            <div><label>Comissão (%)</label><input data-k="commissionPct" type="text" inputmode="decimal"></div>
+            <div><label>Comissão fixa (R$)</label><input data-k="commissionFixed" type="text" inputmode="decimal"></div>
+            <div><label>Outros custos (R$)</label><input data-k="otherCosts" type="text" inputmode="decimal"></div>
+            <div><label>Líquido desejado para você</label><input data-k="targetNet" type="text" inputmode="decimal"></div>
+            <div><label>Margem para negociação (%)</label><input data-k="negotiationPct" type="text" inputmode="decimal"></div>
+          </div>
+          <label class="checkLine"><input data-k="cessionOn" type="checkbox"> Incluir taxa estimada de cessão/anuência</label>
+          <div class="inputs" style="margin-top:10px">
+            <div><label>Taxa cessão sobre valor pago (%)</label><input data-k="cessionPaidPct" type="text" inputmode="decimal"></div>
+            <div><label>Limite sobre base/contrato (%)</label><input data-k="cessionLimitPct" type="text" inputmode="decimal"></div>
+            <div><label>Base para limite da taxa</label><input data-k="cessionBase" type="text" inputmode="decimal"></div>
+            <div><label>Faixa simulação: início / fim / passo</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><input data-k="rangeStart" type="text" inputmode="decimal"><input data-k="rangeEnd" type="text" inputmode="decimal"><input data-k="rangeStep" type="text" inputmode="decimal"></div></div>
+          </div>
+        </div>
+        <div class="section">
+          <h3>Resultado automático</h3>
+          <div class="results" data-area="results"></div>
+          <div class="status" data-area="status"></div>
+        </div>
+        <div class="section">
+          <h3>Comparativo de comissão no valor simulado</h3>
+          <div class="tableWrap"><table data-area="commissionTable"></table></div>
+        </div>
+        <div class="section">
+          <h3>Faixa de simulação</h3>
+          <div class="tableWrap"><table data-area="scenarioTable"></table></div>
+        </div>
+      </div>
+
+      <div class="card unit" id="u1605" data-unit="1605">
+        <div class="cardHead">
+          <h2>Unidade 1605</h2>
+          <span class="pill">75,75 m² • 2 suítes • varanda</span>
+        </div>
+        <div class="section">
+          <h3>Dados de entrada</h3>
+          <div class="inputs">
+            <div><label>Valor já desembolsado por você</label><input data-k="paid" type="text" inputmode="decimal"></div>
+            <div><label>Saldo devedor atualizado</label><input data-k="debt" type="text" inputmode="decimal"></div>
+            <div><label>Valor de mercado / referência</label><input data-k="market" type="text" inputmode="decimal"></div>
+            <div><label>Valor total de venda simulado</label><input data-k="sale" type="text" inputmode="decimal"></div>
+            <div><label>Tipo de comissão</label><select data-k="mode"><option value="none">Sem comissão</option><option value="agio">% sobre o ágio</option><option value="total">% sobre valor total</option><option value="fixed">Valor fixo</option></select></div>
+            <div><label>Comissão (%)</label><input data-k="commissionPct" type="text" inputmode="decimal"></div>
+            <div><label>Comissão fixa (R$)</label><input data-k="commissionFixed" type="text" inputmode="decimal"></div>
+            <div><label>Outros custos (R$)</label><input data-k="otherCosts" type="text" inputmode="decimal"></div>
+            <div><label>Líquido desejado para você</label><input data-k="targetNet" type="text" inputmode="decimal"></div>
+            <div><label>Margem para negociação (%)</label><input data-k="negotiationPct" type="text" inputmode="decimal"></div>
+          </div>
+          <label class="checkLine"><input data-k="cessionOn" type="checkbox"> Incluir taxa estimada de cessão/anuência</label>
+          <div class="inputs" style="margin-top:10px">
+            <div><label>Taxa cessão sobre valor pago (%)</label><input data-k="cessionPaidPct" type="text" inputmode="decimal"></div>
+            <div><label>Limite sobre base/contrato (%)</label><input data-k="cessionLimitPct" type="text" inputmode="decimal"></div>
+            <div><label>Base para limite da taxa</label><input data-k="cessionBase" type="text" inputmode="decimal"></div>
+            <div><label>Faixa simulação: início / fim / passo</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><input data-k="rangeStart" type="text" inputmode="decimal"><input data-k="rangeEnd" type="text" inputmode="decimal"><input data-k="rangeStep" type="text" inputmode="decimal"></div></div>
+          </div>
+        </div>
+        <div class="section">
+          <h3>Resultado automático</h3>
+          <div class="results" data-area="results"></div>
+          <div class="status" data-area="status"></div>
+        </div>
+        <div class="section">
+          <h3>Comparativo de comissão no valor simulado</h3>
+          <div class="tableWrap"><table data-area="commissionTable"></table></div>
+        </div>
+        <div class="section">
+          <h3>Faixa de simulação</h3>
+          <div class="tableWrap"><table data-area="scenarioTable"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="twoCols single">
+      <div class="card">
+        <div class="cardHead"><h2>Leitura da simulação</h2><span class="pill">Resumo copiável</span></div>
+        <div class="section">
+          <textarea id="textSummary" rows="11"></textarea>
+          <div class="rowActions noPrint"><button class="primary" onclick="copySummary()">Copiar resumo</button><button class="ghost" onclick="updateAll()">Atualizar</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardHead"><h2>Fórmulas usadas</h2><span class="pill">Lógica simples</span></div>
+        <div class="section">
+          <div class="formulaBox">
+            <b>Ágio bruto</b> = Valor total de venda − Saldo devedor<br>
+            <b>Comissão sobre total</b> = Valor total de venda × % comissão<br>
+            <b>Comissão sobre ágio</b> = Ágio bruto × % comissão<br>
+            <b>Líquido para você</b> = Ágio bruto − Comissão − Taxa de cessão − Outros custos<br>
+            <b>Resultado</b> = Líquido para você − Valor já desembolsado<br>
+            <b>Ponto de equilíbrio</b> = preço no qual o líquido fica igual ao valor já desembolsado
+          </div>
+          <p class="miniNote">A taxa de cessão é estimativa. Confirme com a Tapajós/Urbs/contrato antes de fechar proposta, porque a cessão depende de anuência da vendedora.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources single">
+      <b>Observação:</b> este simulador já vem preenchido com os valores usados na sua planilha: 1004 com R$ 55.156,80 pagos e saldo devedor de R$ 438.214,54; 1605 com R$ 65.965,05 pagos e saldo devedor de R$ 590.161,15. Os valores de mercado iniciais adotam a tabela de junho/2026 da incorporadora: 1004 por referência de unidade 58,67 m² a R$ 548.127,00 e 1605 por referência de unidade 75,75 m² a R$ 673.924,26. Ajuste tudo conforme proposta real, saldo atualizado e condição de comissão.
+    </div>
+  </div>
+
+<script>
+const defaults = {
+  "1004": {paid:55156.80, debt:438214.54, market:548127.00, sale:540000.00, mode:"agio", commissionPct:10, commissionFixed:0, otherCosts:0, targetNet:55156.80, negotiationPct:3, cessionOn:false, cessionPaidPct:2, cessionLimitPct:.5, cessionBase:548127.00, rangeStart:500000, rangeEnd:550000, rangeStep:5000},
+  "1605": {paid:65965.05, debt:590161.15, market:673924.26, sale:699000.00, mode:"agio", commissionPct:10, commissionFixed:0, otherCosts:0, targetNet:65965.05, negotiationPct:3, cessionOn:false, cessionPaidPct:2, cessionLimitPct:.5, cessionBase:673924.26, rangeStart:660000, rangeEnd:705000, rangeStep:5000}
+};
+const brl = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const inputFmt = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pctFmt = new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+function n(v){
+  if(typeof v === 'number') return isFinite(v) ? v : 0;
+  let s = String(v ?? '').trim();
+  if(!s) return 0;
+  const negative = s.includes('-');
+  s = s.replace(/\s/g,'').replace(/R\$/g,'').replace(/-/g,'').replace(/[^0-9,.]/g,'');
+  if(s.includes(',') && s.includes('.')){
+    s = s.replace(/\./g,'').replace(',','.');
+  } else if(s.includes(',')){
+    s = s.replace(/\./g,'').replace(',','.');
+  } else if(/^\d{1,3}(\.\d{3})+$/.test(s)){
+    s = s.replace(/\./g,'');
+  }
+  const x = Number(s);
+  return isFinite(x) ? (negative ? -x : x) : 0;
+}
+function numText(v){return inputFmt.format(isFinite(v)?v:0)}
+function money(v){return brl.format(isFinite(v)?v:0)}
+function perc(v){return isFinite(v)?pctFmt.format(v):'0,00%'}
+function q(sel,root=document){return root.querySelector(sel)}
+function qa(sel,root=document){return Array.from(root.querySelectorAll(sel))}
+function unitCard(id){return q(`#u${id}`)}
+function getData(id){
+  const root = unitCard(id); const out={};
+  qa('[data-k]', root).forEach(el=>{ out[el.dataset.k] = el.type==='checkbox' ? el.checked : (el.tagName==='SELECT' ? el.value : n(el.value)); });
+  return out;
+}
+function setData(id,data){
+  const root = unitCard(id);
+  qa('[data-k]', root).forEach(el=>{
+    const val = data[el.dataset.k];
+    if(el.type==='checkbox') el.checked = !!val;
+    else if(el.tagName==='SELECT') el.value = val ?? '';
+    else el.value = numText(n(val));
+  });
+}
+function commissionFor(d, sale, mode=d.mode, pct=d.commissionPct, fixed=d.commissionFixed){
+  const agio = sale - d.debt;
+  const p = n(pct)/100;
+  if(mode==='none') return 0;
+  if(mode==='total') return sale * p;
+  if(mode==='agio') return Math.max(agio,0) * p;
+  if(mode==='fixed') return n(fixed);
+  return 0;
+}
+function cessionFor(d){
+  if(!d.cessionOn) return 0;
+  const byPaid = d.paid * (d.cessionPaidPct/100);
+  const cap = d.cessionBase * (d.cessionLimitPct/100);
+  return Math.min(byPaid, cap);
+}
+function calc(d, sale=d.sale, mode=d.mode, pct=d.commissionPct, fixed=d.commissionFixed){
+  const agio = sale - d.debt;
+  const commission = commissionFor(d, sale, mode, pct, fixed);
+  const cession = cessionFor(d);
+  const other = n(d.otherCosts);
+  const net = agio - commission - cession - other;
+  const result = net - d.paid;
+  const roi = d.paid ? result / d.paid : 0;
+  return {sale, agio, commission, cession, other, net, result, roi};
+}
+function priceForTargetNet(d, targetNet){
+  let low = Math.max(0, d.debt - 200000), high = d.debt + Math.max(1000000, targetNet + d.paid + 300000);
+  for(let i=0;i<80;i++){
+    const mid=(low+high)/2; const net=calc(d,mid).net;
+    if(net<targetNet) low=mid; else high=mid;
+  }
+  return high;
+}
+function metric(label,value,cls=''){
+  return `<div class="metric ${cls}"><span>${label}</span><strong>${value}</strong></div>`;
+}
+function updateUnit(id){
+  const d = getData(id); const r = calc(d);
+  const breakEven = priceForTargetNet(d, d.paid);
+  const targetPrice = priceForTargetNet(d, d.targetNet);
+  const adPrice = targetPrice / Math.max(0.01, 1 - d.negotiationPct/100);
+  const cls = r.result >= 0 ? 'good' : (r.result > -10000 ? 'warn' : 'bad');
+  const res = q('[data-area="results"]', unitCard(id));
+  res.innerHTML = [
+    metric('Ágio bruto', money(r.agio), r.agio>=0?'good':'bad'),
+    metric('Comissão estimada', money(r.commission), r.commission>0?'warn':''),
+    metric('Taxa cessão estimada', money(r.cession), r.cession>0?'warn':''),
+    metric('Líquido para você', money(r.net), r.net>=d.paid?'good':'warn'),
+    metric('Resultado sobre investido', money(r.result), cls),
+    metric('Rentabilidade', perc(r.roi), cls),
+    metric('Ponto de equilíbrio', money(breakEven), 'warn'),
+    metric('Venda p/ líquido desejado', money(targetPrice), 'good'),
+    metric('Anunciar c/ margem', money(adPrice), 'good')
+  ].join('');
+  const status = q('[data-area="status"]', unitCard(id));
+  status.className = 'status '+cls;
+  const modeLabel = d.mode==='none'?'sem comissão':d.mode==='agio'?`${d.commissionPct}% sobre o ágio`:d.mode==='total'?`${d.commissionPct}% sobre o total`:`comissão fixa de ${money(d.commissionFixed)}`;
+  if(r.result >= 0){
+    status.innerHTML = `Neste cenário, a unidade ${id} fica positiva: você receberia líquido ${money(r.net)}, com ganho aproximado de ${money(r.result)} sobre o desembolso. Comissão considerada: ${modeLabel}.`;
+  } else {
+    status.innerHTML = `Neste cenário, a unidade ${id} fica negativa: o líquido de ${money(r.net)} não recupera os ${money(d.paid)} desembolsados. Faltariam ${money(Math.abs(r.result))}. Comissão considerada: ${modeLabel}.`;
+  }
+  updateCommissionTable(id,d);
+  updateScenarioTable(id,d);
+  return {d,r,breakEven,targetPrice,adPrice};
+}
+function updateCommissionTable(id,d){
+  const rows = [
+    ['Venda particular', 'Sem comissão', calc(d,d.sale,'none',0,0)],
+    ['Empresa/corretor', '10% sobre ágio', calc(d,d.sale,'agio',10,0)],
+    ['Imobiliária tradicional', '5% sobre total', calc(d,d.sale,'total',5,0)],
+    ['Condição atual escolhida', d.mode==='none'?'Sem comissão':d.mode==='agio'?`${d.commissionPct}% sobre ágio`:d.mode==='total'?`${d.commissionPct}% sobre total`:`Fixa ${money(d.commissionFixed)}`, calc(d,d.sale)]
+  ];
+  q('[data-area="commissionTable"]', unitCard(id)).innerHTML = `<thead><tr><th>Modelo</th><th>Base</th><th>Comissão</th><th>Líquido</th><th>Resultado</th></tr></thead><tbody>`+
+    rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${money(c.commission)}</td><td>${money(c.net)}</td><td style="color:${c.result>=0?'#15803d':'#b91c1c'};font-weight:800">${money(c.result)}</td></tr>`).join('')+
+    `</tbody>`;
+}
+function updateScenarioTable(id,d){
+  const start=Math.min(d.rangeStart,d.rangeEnd), end=Math.max(d.rangeStart,d.rangeEnd), step=Math.max(100,n(d.rangeStep));
+  let html = `<thead><tr><th>Valor venda</th><th>Ágio bruto</th><th>Comissão</th><th>Líquido</th><th>Resultado</th><th>ROI</th></tr></thead><tbody>`;
+  let count=0;
+  for(let v=start; v<=end+0.001 && count<100; v+=step, count++){
+    const c=calc(d,v); const color=c.result>=0?'#15803d':'#b91c1c';
+    html += `<tr><td>${money(v)}</td><td>${money(c.agio)}</td><td>${money(c.commission)}</td><td>${money(c.net)}</td><td style="font-weight:800;color:${color}">${money(c.result)}</td><td style="font-weight:800;color:${color}">${perc(c.roi)}</td></tr>`;
+  }
+  html += `</tbody>`;
+  q('[data-area="scenarioTable"]', unitCard(id)).innerHTML = html;
+}
+function updateSummary(cards){
+  const c1004=cards['1004'].r, c1605=cards['1605'].r;
+  const paid = cards['1004'].d.paid + cards['1605'].d.paid;
+  const debt = cards['1004'].d.debt + cards['1605'].d.debt;
+  const net = c1004.net + c1605.net;
+  const result = net - paid;
+  const comm = c1004.commission + c1605.commission;
+  const cls = result >= 0 ? 'good' : 'bad';
+  q('#summaryCards').innerHTML = [
+    metric('Total desembolsado', money(paid), ''),
+    metric('Saldo devedor combinado', money(debt), ''),
+    metric('Comissão total estimada', money(comm), comm>0?'warn':''),
+    metric('Resultado total simulado', money(result), cls)
+  ].join('');
+}
+function updateText(cards){
+  const lines=[];
+  ['1004','1605'].forEach(id=>{
+    const d=cards[id].d, r=cards[id].r;
+    lines.push(`Unidade ${id}: valor total simulado de ${money(d.sale)}, saldo devedor de ${money(d.debt)}, ágio bruto de ${money(r.agio)}, comissão estimada de ${money(r.commission)} e líquido para mim de ${money(r.net)}. Resultado sobre o que já desembolsei: ${money(r.result)} (${perc(r.roi)}). Ponto de equilíbrio aproximado: ${money(cards[id].breakEven)}.`);
+  });
+  const totalNet=cards['1004'].r.net+cards['1605'].r.net;
+  const totalPaid=cards['1004'].d.paid+cards['1605'].d.paid;
+  lines.push(`Resumo geral: líquido combinado de ${money(totalNet)} para desembolso total de ${money(totalPaid)}, com resultado final de ${money(totalNet-totalPaid)}.`);
+  q('#textSummary').value = lines.join('\n\n');
+}
+function updateAll(){
+  const cards={'1004':updateUnit('1004'),'1605':updateUnit('1605')};
+  updateSummary(cards); updateText(cards);
+}
+function applyMode(mode){
+  ['1004','1605'].forEach(id=>{
+    const d=getData(id);
+    if(mode==='particular'){d.mode='none'; d.commissionPct=0; d.commissionFixed=0;}
+    if(mode==='agio10'){d.mode='agio'; d.commissionPct=10; d.commissionFixed=0;}
+    if(mode==='total5'){d.mode='total'; d.commissionPct=5; d.commissionFixed=0;}
+    setData(id,d);
+  });
+  updateAll();
+}
+function gatherState(){return {'1004':getData('1004'),'1605':getData('1605')};}
+function saveState(){localStorage.setItem('simuladorAgioLudovic', JSON.stringify(gatherState())); alert('Simulação salva neste navegador.');}
+function loadState(showAlert=false){
+  const raw=localStorage.getItem('simuladorAgioLudovic');
+  if(!raw){ if(showAlert) alert('Nenhuma simulação salva encontrada.'); return false; }
+  try{const data=JSON.parse(raw); setData('1004',data['1004']||defaults['1004']); setData('1605',data['1605']||defaults['1605']); updateAll(); if(showAlert) alert('Simulação carregada.'); return true;}catch(e){return false;}
+}
+function resetDefaults(){ setData('1004',defaults['1004']); setData('1605',defaults['1605']); updateAll(); }
+function copySummary(){
+  q('#textSummary').select(); document.execCommand('copy'); alert('Resumo copiado.');
+}
+function csvLine(arr){return arr.map(v=>`"${String(v).replaceAll('"','""')}"`).join(';')}
+function exportCsv(){
+  const rows=[['Unidade','Valor venda','Saldo devedor','Ágio bruto','Comissão','Taxa cessão','Outros custos','Líquido','Valor pago','Resultado','Rentabilidade']];
+  ['1004','1605'].forEach(id=>{const d=getData(id), r=calc(d); rows.push([id,d.sale,d.debt,r.agio,r.commission,r.cession,r.other,r.net,d.paid,r.result,r.roi]);});
+  const csv='\ufeff'+rows.map(csvLine).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='simulacao_agio_ludovic.csv'; a.click(); URL.revokeObjectURL(url);
+}
+qa('.unit input, .unit select').forEach(el=>{
+  el.addEventListener('input', updateAll);
+  if(el.tagName === 'INPUT' && el.type !== 'checkbox'){
+    el.addEventListener('blur', ()=>{ el.value = numText(n(el.value)); updateAll(); });
+    el.addEventListener('focus', ()=>{ setTimeout(()=>el.select(),0); });
+  }
+});
+resetDefaults();
+loadState(false);
+updateAll();
+</script>
+</body>
+</html>
